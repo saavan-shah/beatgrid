@@ -1,0 +1,14 @@
+.DS_Store
+.vscode/
+.idea/
+build/
+cmake-build-*/
+*.o
+*.a
+*.dylib
+*.so
+compile_commands.json
+__pycache__/
+.venv/
+# test audio can be large; keep it out of git
+tests/audio/
