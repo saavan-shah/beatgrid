@@ -25,7 +25,16 @@ jobs:
       - name: Install Ninja
         run: ${{ runner.os == 'Linux' && 'sudo apt-get update && sudo apt-get install -y ninja-build' || 'brew install ninja' }}
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }}
+        # Configuring downloads GoogleTest from GitHub, which occasionally fails for a moment.
+        # Retry twice, with a pause, before calling it a real failure.
+        run: |
+          for attempt in 1 2 3; do
+            cmake --preset ${{ matrix.preset }} && exit 0
+            echo "Configure failed (attempt $attempt); retrying..."
+            rm -rf build/${{ matrix.preset }}/_deps
+            sleep $((attempt * 15))
+          done
+          exit 1
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
       - name: Test
