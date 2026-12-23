@@ -13,6 +13,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         preset: [dev, release]
+        # GitHub's macOS machines are scarce (jobs have timed out waiting for one), so macOS runs only
+        # the release build. The sanitizer (dev) build still runs on Linux here and on the dev Mac.
+        exclude:
+          - os: macos-latest
+            preset: dev
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
