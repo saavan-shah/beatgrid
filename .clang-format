@@ -1,0 +1,7 @@
+# Code style, applied automatically by `clang-format -i <file>` (and by most editors on save).
+BasedOnStyle: Google
+ColumnLimit: 100
+IndentWidth: 4
+AccessModifierOffset: -2
+DerivePointerAlignment: false
+PointerAlignment: Left
