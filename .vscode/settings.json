@@ -1,0 +1,11 @@
+{
+    // Without this, VS Code's C/C++ extension GUESSES how to compile each file (an older C++
+    // standard, no include folders) and shows dozens of false errors. compile_commands.json is
+    // written by `cmake --preset dev` and lists the exact flags CMake uses for every file:
+    // C++20, include/ and third_party/, and the BEATGRID_VERSION define.
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/dev/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++20",
+
+    // Let the CMake Tools extension build and test with CMakePresets.json (dev / release).
+    "cmake.useCMakePresets": "always"
+}
