@@ -2,7 +2,7 @@
 
 **A fast C++ library that listens to music.** Give it audio and it gives back tempo (BPM), a beat grid, musical key, energy and timbre features. It's built from first principles: FFT, onset detection, tempo estimation and key-finding.
 
-> Status: early development. Build, tests and CI are set up; audio analysis comes next.
+> Status: early development. **Step 2.1 done:** reads WAV and MP3, mixes to mono, resamples to 22,050 Hz. Next: FFT and spectrogram.
 
 [![CI](https://github.com/saavan-shah/beatgrid/actions/workflows/ci.yml/badge.svg)](https://github.com/saavan-shah/beatgrid/actions/workflows/ci.yml)
 
@@ -21,6 +21,15 @@ ctest --preset dev            # run the tests
 ```
 Use `release` instead of `dev` for an optimized build. Format code with `clang-format -i <file>`.
 
+Try it on a song:
+```bash
+./build/dev/beatgrid-info song.mp3 heard.wav   # format, length, levels; heard.wav = what Beatgrid analyzes
+```
+
+## How it works
+Each step has a plain-language explainer in `docs/`:
+1. [Audio in](docs/01-audio-in.md): digital audio, the WAV format byte by byte, MP3 frames, and resampling without aliasing
+
 ## Repo layout
 | Folder | What |
 |---|---|
@@ -29,3 +38,6 @@ Use `release` instead of `dev` for an optimized build. Format code with `clang-f
 | `tests/` | Unit tests (GoogleTest) |
 | `bindings/` | Python bindings (pybind11), later WebAssembly |
 | `bench/` | Speed benchmarks |
+| `tools/` | Command-line tools (`beatgrid-info`) |
+| `third_party/` | minimp3 (public domain), used only for MP3 frame decoding |
+| `docs/` | Explainers for each step |

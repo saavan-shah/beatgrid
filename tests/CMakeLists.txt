@@ -11,9 +11,16 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(beatgrid_tests
+  test_audio.cpp
+  test_mp3.cpp
+  test_resample.cpp
   test_version.cpp
+  test_wav.cpp
 )
 target_link_libraries(beatgrid_tests PRIVATE beatgrid::beatgrid GTest::gtest_main)
+target_include_directories(beatgrid_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+# Tests find their audio files (tests/data/) through this path, wherever the build folder is.
+target_compile_definitions(beatgrid_tests PRIVATE BEATGRID_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data")
 
 # Register each TEST() with CTest, so `ctest` can run, list and filter them one by one.
 include(GoogleTest)
