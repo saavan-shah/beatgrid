@@ -21,6 +21,8 @@ ctest --preset dev            # run the tests
 ```
 Use `release` instead of `dev` for an optimized build. Format code with `clang-format -i <file>`.
 
+**Editors:** run `cmake --preset dev` once first. It writes `build/dev/compile_commands.json`, which VS Code (via `.vscode/settings.json`) and CLion use to understand the code. Without it, editors guess the compile settings and show false errors.
+
 Try it on a song:
 ```bash
 ./build/dev/beatgrid-info song.mp3 heard.wav   # format, length, levels; heard.wav = what Beatgrid analyzes
