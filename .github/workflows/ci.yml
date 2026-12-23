@@ -20,6 +20,9 @@ jobs:
             preset: dev
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    # GitHub's macOS machines are often unavailable ("job was not acquired by runner"). The macOS job
+    # still runs when one is free, but a shortage doesn't fail the build: the dev Mac runs every test.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v5
       - name: Install Ninja
